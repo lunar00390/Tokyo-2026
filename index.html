@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>東京 9日8夜冬日聖誕之旅 2026｜OLED 暗黑護眼版</title>
+  <style>
+    /* =========================================================================
+       OLED Dark Mode Design Tokens (100% Embedded CSS, Zero External Dependencies)
+       ========================================================================= */
+    :root {
+      --bg: #000000;
+      --surface: #111318;
+      --elevated: #191C24;
+      --border: #262A36;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --gold: #F5B942;
+      --red: #F87171;
+      --green: #34D399;
+      --blue: #60A5FA;
+      --purple: #C4B5FD;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Helvetica Neue", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Floating Toast Notification */
+    .toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: 92vw;
+    }
+    .toast-wrap.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .toast-pill {
+      background: var(--elevated);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.6);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 16px 6px 16px;
+    }
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--elevated);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      color: var(--gold);
+    }
+    .flight-pill {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .site-subtitle {
+      margin: 2px 0 0 0;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hotel-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--elevated);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .hotel-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Horizontal Scrollable Navigation (Generous Padding, Zero Clipping) */
+    .nav-scroll {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 8px 16px 10px 16px;
+      scroll-padding-left: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-tab {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .nav-tab.active {
+      background: linear-gradient(180deg, rgba(245, 185, 66, 0.24) 0%, rgba(245, 185, 66, 0.08) 100%);
+      border-color: rgba(245, 185, 66, 0.8);
+      color: var(--gold);
+      box-shadow: 0 2px 10px rgba(245, 185, 66, 0.14);
+    }
+    .nav-tab:active {
+      transform: scale(0.96);
+    }
+    .nav-tab-top {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .nav-tab-sub {
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-top: 2px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .nav-tab.active .nav-tab-sub {
+      color: var(--gold);
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 14px 48px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .card-gold { border-color: rgba(245, 185, 66, 0.45); }
+    .card-red {
+      background: rgba(248, 113, 113, 0.08);
+      border-color: rgba(248, 113, 113, 0.48);
+    }
+    .card-green { border-color: rgba(52, 211, 153, 0.4); }
+    .card-blue {
+      background: rgba(96, 165, 250, 0.08);
+      border-color: rgba(96, 165, 250, 0.42);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .text-gold { color: var(--gold); }
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-blue { color: var(--blue); }
+    .text-muted { color: var(--muted); }
+
+    /* Buttons */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(245, 185, 66, 0.16);
+      border: 1px solid rgba(245, 185, 66, 0.55);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .btn-gold:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .btn-ghost:active { transform: scale(0.96); }
+
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .btn-map:active { transform: scale(0.96); }
+
+    .sub-box {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Badges & Rail Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .b-green { background: rgba(52, 211, 153, 0.14); color: var(--green); border-color: rgba(52, 211, 153, 0.35); }
+    .b-gold { background: rgba(245, 185, 66, 0.16); color: var(--gold); border-color: rgba(245, 185, 66, 0.45); }
+    .b-red { background: rgba(248, 113, 113, 0.15); color: var(--red); border-color: rgba(248, 113, 113, 0.45); }
+    .b-blue { background: rgba(96, 165, 250, 0.14); color: var(--blue); border-color: rgba(96, 165, 250, 0.38); }
+    .b-purple { background: rgba(196, 181, 253, 0.14); color: var(--purple); border-color: rgba(196, 181, 253, 0.35); }
+
+    .rail-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    /* Overview Table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -4px;
+      padding: 0 4px;
+    }
+    .overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 12px;
+    }
+    .overview-table th {
+      text-align: left;
+      padding: 9px 8px;
+      color: var(--muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .overview-table td {
+      padding: 11px 8px;
+      border-bottom: 1px solid rgba(38, 42, 54, 0.75);
+      vertical-align: top;
+    }
+    .overview-table tr.click-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .overview-table tr.click-row:hover,
+    .overview-table tr.click-row:active {
+      background: rgba(245, 185, 66, 0.08);
+    }
+
+    /* Day Timeline */
+    .day-banner {
+      background: linear-gradient(135deg, #161922 0%, #111318 100%);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stop-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stop-time {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--elevated);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .stop-title {
+      margin: 4px 0 0 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+    }
+    .transit-box {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .transit-title {
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .transit-step {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .transit-transfer {
+      font-size: 11px;
+      color: var(--muted);
+      padding-left: 8px;
+      border-left: 2px solid var(--border);
+      margin: 4px 0 6px 4px;
+    }
+    .transit-exit {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .stop-note {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: pre-line;
+      margin: 0;
+    }
+    .map-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    /* Day 7 Segmented Toggle */
+    .seg-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+    }
+    .seg-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: rgba(245, 185, 66, 0.2);
+      border-color: rgba(245, 185, 66, 0.7);
+      color: var(--gold);
+    }
+
+    /* Collapsible Accordion */
+    details.acc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    details.acc-card summary {
+      list-style: none;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    details.acc-card summary::-webkit-details-marker {
+      display: none;
+    }
+    .acc-chevron {
+      color: var(--gold);
+      font-size: 14px;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    details.acc-card[open] .acc-chevron {
+      transform: rotate(180deg);
+    }
+    .acc-body {
+      padding: 12px 16px 14px 16px;
+      border-top: 1px solid var(--border);
+      background: rgba(25, 28, 36, 0.5);
+      font-size: 12px;
+    }
+
+    /* Checklist */
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--elevated);
+      overflow: hidden;
+      margin: 8px 0 12px 0;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      transition: width 0.25s ease;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+    .check-done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .add-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .add-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .add-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Copy Box */
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-align: left;
+    }
+    .copy-box:active { transform: scale(0.98); }
+
+    /* Footer */
+    .site-footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 16px 36px 16px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid rgba(38, 42, 54, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Toast -->
+  <div id="toastWrap" class="toast-wrap" role="status" aria-live="polite">
+    <div id="toastPill" class="toast-pill">✅ 已複製</div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="header-meta">
+          <div class="pill-row">
+            <span class="date-pill">2026/12/12–12/20</span>
+            <span class="flight-pill">✈️ UO870 / UO651</span>
+          </div>
+          <h1 class="site-title">🎄 東京 9日8夜冬日聖誕之旅 2026</h1>
+          <p class="site-subtitle">🏨 OMO3 東京赤坂 by 星野集團（赤坂見附站步約 3 分鐘）</p>
+        </div>
+        <a class="hotel-btn" href="https://www.google.com/maps/search/?api=1&query=OMO3+%E6%9D%B1%E4%BA%AC%E8%B5%A4%E5%9D%82+by+%E6%98%9F%E9%87%8E%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88" target="_blank" rel="noopener noreferrer">
+          📍 酒店
+        </a>
+      </div>
+    </div>
+
+    <!-- Horizontal Scrollable Navigation Tabs -->
+    <nav id="mainNavBar" class="nav-scroll" aria-label="行程導覽分頁">
+      <button type="button" class="nav-tab active" data-tab="overview"><span class="nav-tab-top">📋 總覽</span></button>
+      <button type="button" class="nav-tab" data-tab="D1"><span class="nav-tab-top">D1</span><span class="nav-tab-sub">12/12(六)</span></button>
+      <button type="button" class="nav-tab" data-tab="D2"><span class="nav-tab-top">D2</span><span class="nav-tab-sub">12/13(日)</span></button>
+      <button type="button" class="nav-tab" data-tab="D3"><span class="nav-tab-top">D3</span><span class="nav-tab-sub">12/14(一)</span></button>
+      <button type="button" class="nav-tab" data-tab="D4"><span class="nav-tab-top">D4 🎂</span><span class="nav-tab-sub">12/15(二)</span></button>
+      <button type="button" class="nav-tab" data-tab="D5"><span class="nav-tab-top">D5</span><span class="nav-tab-sub">12/16(三)</span></button>
+      <button type="button" class="nav-tab" data-tab="D6"><span class="nav-tab-top">D6</span><span class="nav-tab-sub">12/17(四)</span></button>
+      <button type="button" class="nav-tab" data-tab="D7"><span class="nav-tab-top">D7</span><span class="nav-tab-sub">12/18(五)</span></button>
+      <button type="button" class="nav-tab" data-tab="D8"><span class="nav-tab-top">D8</span><span class="nav-tab-sub">12/19(六)</span></button>
+      <button type="button" class="nav-tab" data-tab="D9"><span class="nav-tab-top">D9</span><span class="nav-tab-sub">12/20(日)</span></button>
+      <button type="button" class="nav-tab" data-tab="tax"><span class="nav-tab-top">🧾 退稅攻略</span></button>
+      <button type="button" class="nav-tab" data-tab="bookings"><span class="nav-tab-top">✅ 預約與備忘</span></button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="mainContent" class="main-wrap">
+    <div class="card">載入行程中...</div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    🎄 東京 9日8夜冬日聖誕之旅 2026｜OLED 暗黑護眼版 (v7) · 所有車程、步行、排隊及停留時間均為一般情況估算，出發前請核對當日班次與營業時間。
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. 22 條官方鐵路與纜車色標
+      // =========================================================================
+      var RAIL_LINES = {
+        '銀座線': { bg: '#FF9500', text: '#000000' },
+        '丸之內線': { bg: '#F62E36', text: '#FFFFFF' },
+        '日比谷線': { bg: '#B5B5AC', text: '#000000' },
+        '千代田線': { bg: '#00BB85', text: '#FFFFFF' },
+        '半藏門線': { bg: '#8F76D6', text: '#FFFFFF' },
+        '都營大江戶線': { bg: '#B6007A', text: '#FFFFFF' },
+        '都營淺草線': { bg: '#E85298', text: '#FFFFFF' },
+        '都營三田線': { bg: '#0079C2', text: '#FFFFFF' },
+        'JR N\'EX': { bg: '#D9333F', text: '#FFFFFF' },
+        'JR 山手線': { bg: '#9ACD32', text: '#000000' },
+        'JR 橫須賀線': { bg: '#0067C0', text: '#FFFFFF' },
+        'JR 東海道線': { bg: '#F68B1E', text: '#FFFFFF' },
+        'JR 橫濱線': { bg: '#7FC342', text: '#000000' },
+        'JR 京濱東北・根岸線': { bg: '#00B2E5', text: '#FFFFFF' },
+        '京王線': { bg: '#DD0077', text: '#FFFFFF' },
+        '西武池袋線': { bg: '#FF6600', text: '#FFFFFF' },
+        '東急東橫・新橫濱線': { bg: '#DA0442', text: '#FFFFFF' },
+        '港未來線': { bg: '#003B82', text: '#FFFFFF' },
+        '江之電': { bg: '#006837', text: '#FFFFFF' },
+        '湘南單軌': { bg: '#EE2E24', text: '#FFFFFF' },
+        '京成 Skyliner': { bg: '#003B95', text: '#FFFFFF' },
+        'YOKOHAMA AIR CABIN': { bg: '#2EA7E0', text: '#FFFFFF' },
+        '步行': { bg: '#262A36', text: '#F3F4F6' },
+        '的士': { bg: '#332914', text: '#F5B942' }
+      };
+
+      var OFFICIAL_LEGEND_KEYS = [
+        '銀座線', '丸之內線', '日比谷線', '千代田線', '半藏門線',
+        '都營大江戶線', '都營淺草線', '都營三田線',
+        'JR N\'EX', 'JR 山手線', 'JR 橫須賀線', 'JR 東海道線', 'JR 橫濱線', 'JR 京濱東北・根岸線',
+        '京王線', '西武池袋線', '東急東橫・新橫濱線', '港未來線',
+        '江之電', '湘南單軌', '京成 Skyliner', 'YOKOHAMA AIR CABIN'
+      ];
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function gmap(query) {
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+      }
+
+      function railBadge(name) {
+        var c = RAIL_LINES[name] || { bg: '#262A36', text: '#F3F4F6' };
+        return '<span class="rail-badge" style="background:' + c.bg + ';color:' + c.text + ';">' + esc(name) + '</span>';
+      }
+
+      var PILL_MAP = {
+        booked: { label: '✅ 已定', cls: 'b-green' },
+        early: { label: '⚠️ 提早出門', cls: 'b-gold' },
+        cash: { label: '💴 只收現金', cls: 'b-red' },
+        optional: { label: '✨ Optional', cls: 'b-purple' },
+        backup: { label: '🛡️ 保底', cls: 'b-blue' },
+        birthday: { label: '🎂 生日', cls: 'b-gold' },
+        tax: { label: '🧾 退稅留意', cls: 'b-gold' },
+        deadline: { label: '⚠️ 18:30 上車死線', cls: 'b-red' },
+        updated: { label: '🆕 最新更新', cls: 'b-blue' }
+      };
+
+      function statusPill(key) {
+        var p = PILL_MAP[key];
+        if (!p) return '';
+        return '<span class="badge ' + p.cls + '">' + p.label + '</span>';
+      }
+
+      // =========================================================================
+      // 2. 9 日完整行程資料 (v7)
+      // =========================================================================
+      var DAYS = [
+        {
+          day: 1, date: '12/12', wd: '六',
+          depart: '15:55 抵成田',
+          summary: 'Check-in、7-11 抽 Chiikawa、六本木燈飾、東京鐵塔',
+          dinner: '✅ 壽司郎（aune 有樂町）',
+          title: '抵達成田 ➔ 壽司郎 aune 有樂町 ➔ 六本木 ＋ 東京鐵塔',
+          stops: [
+            {
+              time: '15:55 – 18:30',
+              title: '抵達成田 T2 ➔ OMO3 東京赤坂 Check-in',
+              pills: ['tax'],
+              map: 'OMO3 東京赤坂 by 星野リゾート',
+              note: '⚠️ 入境如用自動通關閘門，記得即場搵職員「補蓋入境章」以便退稅。\n⭐ 12/12 起日本 7-11 抽 Chiikawa，沿途或酒店附近可先留意。',
+              transits: [{
+                title: '成田機場 T2 ➔ 赤坂酒店',
+                steps: [
+                  { lines: ['JR N\'EX'], text: '成田 T2 ➔ 東京站（約 55 分）' },
+                  { transfer: '東京站轉乘丸之內線' },
+                  { lines: ['丸之內線'], text: '東京站 ➔ 赤坂見附站（約 8 分）' }
+                ],
+                exit: '赤坂見附站 10 號出口（步行約 3 分鐘）'
+              }]
+            },
+            {
+              time: '19:00',
+              title: '晚餐：壽司郎 aune 有樂町店（LINE 預約）',
+              pills: ['booked'],
+              map: 'スシロー aune有楽町店',
+              note: '地址：東京都千代田区有楽町 2-3-5 aune有楽町 2F。\n📱 到店提示：門口受付機撳「スマホで受付済みの方［チェックイン］」輸入お客様番号拎飛，叫號後去「②座席案内」掃 QR Code 攞枱號。',
+              transits: [{
+                title: '赤坂酒店 ➔ aune 有樂町（共約 13 分）',
+                steps: [
+                  { lines: ['步行'], text: '步約 6 分至赤坂見附站（4 號月台）' },
+                  { lines: ['丸之內線'], text: '赤坂見附站 ➔ 銀座站（3 站，約 5 分）➔ 步 2 分' }
+                ]
+              }]
+            },
+            {
+              time: '20:45',
+              title: '夜景：六本木櫸坂通聖誕燈飾（17:00–22:00，至 12/25）➔ 東京鐵塔',
+              pills: [],
+              map: 'けやき坂イルミネーション 六本木ヒルズ',
+              extraMaps: [{ label: '東京鐵塔', query: '東京タワー' }],
+              note: '沿 1C 出口直通六本木新城，跟指示牌上 2 樓「けやき坂連絡ブリッジ（櫸坂天橋）」俯拍東京鐵塔。\n完場步行約 15–20 分或搭的士約 5–8 分去東京鐵塔，再搭的士約 10 分直返酒店。',
+              transits: [{
+                title: 'aune 有樂町 ➔ 六本木（共約 19 分）➔ 東京鐵塔 ➔ 酒店',
+                steps: [
+                  { lines: ['步行'], text: '步約 3 分至日比谷站（1 號月台）' },
+                  { lines: ['日比谷線'], text: '日比谷站 ➔ 六本木站（4 站，約 9 分）' },
+                  { lines: ['步行', '的士'], text: '六本木 ➔ 東京鐵塔（步 15–20 分／的士 5–8 分）➔ 的士約 10 分返酒店' }
+                ],
+                exit: '六本木站 1C 出口（直通六本木新城）'
+              }]
+            }
+          ]
+        },
+        {
+          day: 2, date: '12/13', wd: '日',
+          depart: '⏰ 10:00 出門',
+          summary: '高尾山（午：山藥蕎麥麵）、新宿 BEAMS JAPAN 小丸子＆夾公仔機',
+          dinner: '✅ 20:30 牛舌之檸檬（新宿）',
+          title: '高尾山 ➔ 新宿小丸子＆夾公仔機 ➔ 牛舌之檸檬',
+          stops: [
+            {
+              time: '10:00 – 11:10',
+              title: '赤坂出發 ➔ 高尾山口',
+              pills: ['early'],
+              map: '高尾山口駅',
+              transits: [{
+                title: '赤坂酒店 ➔ 高尾山口站',
+                steps: [
+                  { lines: ['丸之內線'], text: '赤坂見附站 ➔ 新宿站（約 9 分）' },
+                  { transfer: '新宿站轉乘京王線特急' },
+                  { lines: ['京王線'], text: '京王新宿站 ➔ 高尾山口站（特急直達約 47–50 分）' }
+                ]
+              }]
+            },
+            {
+              time: '11:10 – 12:15',
+              title: '午餐：高尾山口 山藥蕎麥麵',
+              pills: [],
+              map: '高橋家 高尾山',
+              note: '出站步 2–5 分內有多間老店，趁正午高峰前食較少排隊。'
+            },
+            {
+              time: '12:15 – 15:00',
+              title: '高尾山（紅葉尾聲＋祭典尾日＋望富士山）',
+              pills: [],
+              map: '高尾山 清滝駅',
+              note: '清瀧站搭纜車／吊椅上山，約 15:00 落返車站。'
+            },
+            {
+              time: '16:00 – 20:15',
+              title: '新宿 BEAMS JAPAN（小丸子聯名，收 20:00）＋ 新宿逛街與大型夾公仔機',
+              pills: [],
+              map: 'BEAMS JAPAN 新宿',
+              extraMaps: [
+                { label: 'TAITO GameWorld', query: 'TAITO STATION Shinjuku GameWorld' },
+                { label: 'ME TOKYO 新宿', query: 'ME TOKYO SHINJUKU' },
+                { label: '新宿南悅露臺', query: '新宿サザンテラス' }
+              ],
+              note: '順路亮點：新宿丸井別館、東京迪士尼旗艦店、Alpen Tokyo、NEWoMan、新宿南悅露臺冬季燈飾（16:30–24:00）、Yodobashi 西口。\n🕹️ 大型夾公仔機戰區：TAITO STATION Shinjuku GameWorld、ME TOKYO SHINJUKU、東口 Taito（設真空壓縮機）、歌舞伎町 Gigo／Game Panic／namco TOKYO。',
+              transits: [{
+                title: '高尾山口 ➔ 新宿',
+                steps: [{ lines: ['京王線'], text: '高尾山口站 ➔ 新宿站（特急約 50 分）' }]
+              }]
+            },
+            {
+              time: '20:30',
+              title: '晚餐：牛舌之檸檬 新宿本店（L.O. 21:00）',
+              pills: ['booked'],
+              map: '新宿焼肉 牛たんの檸檬',
+              transits: [{
+                title: '完餐返酒店',
+                steps: [{ lines: ['丸之內線'], text: '新宿站 ➔ 赤坂見附站（約 9 分）' }]
+              }]
+            }
+          ]
+        },
+        {
+          day: 3, date: '12/14', wd: '一',
+          depart: '⏰ 11:00 出門',
+          summary: '午：赤坂元祖油堂、15:30 入館 16:30 ✅ 哈利波特 Night Tour',
+          dinner: '✅ 20:30 Ginza Chikamitsu',
+          title: '赤坂元祖油堂 ➔ 哈利波特 Night Tour ➔ Ginza Chikamitsu',
+          stops: [
+            {
+              time: '11:00 – 12:00',
+              title: '午餐：元祖油堂 油そば 赤坂店（11:00 開門）',
+              pills: [],
+              map: '元祖油堂 赤坂店',
+              note: '酒店步 3–4 分即達；食完輕鬆飲咖啡或逛市區。'
+            },
+            {
+              time: '15:30 入館 ➔ 16:30',
+              title: '東京華納兄弟哈利波特影城（16:30 ナイトツアー 燭光之夜 Night Tour）',
+              pills: ['booked'],
+              map: 'ワーナー ブラザース スタジオツアー東京',
+              note: '⚠️ 重點提醒（約 2 小時）：最早預約前 1 小時（15:30）入大堂，務必趁 15:30–16:30 開場前先逛 Main Shop 買手信及 Food Hall／Frog Cafe（完場後商店不開放）。\n🕯️ 夜場涵蓋大禮堂至禁忌森林，不含 Backlot Cafe／Butterbeer Bar／Railway Shop；16:15 集合。',
+              transits: [{
+                title: '赤坂酒店 ➔ 豐島園站',
+                steps: [
+                  { lines: ['丸之內線'], text: '赤坂見附站 ➔ 新宿站（約 9 分）' },
+                  { transfer: '新宿站轉乘都營大江戶線' },
+                  { lines: ['都營大江戶線'], text: '新宿站 ➔ 豐島園站（直達約 26 分）➔ 步 2 分' }
+                ],
+                exit: '豐島園站 A2 出口（步行約 2 分鐘）'
+              }]
+            },
+            {
+              time: '20:30',
+              title: '晚餐：Ginza Chikamitsu 6-chome（銀座和牛燒肉）',
+              pills: ['booked'],
+              map: '銀座ちかみつ 六丁目',
+              transits: [{
+                title: '豐島園 ➔ 銀座 ➔ 返酒店',
+                steps: [
+                  { lines: ['西武池袋線'], text: '豐島園站 ➔ 池袋站（約 17 分）' },
+                  { transfer: '池袋站轉乘丸之內線' },
+                  { lines: ['丸之內線'], text: '池袋站 ➔ 銀座站（約 19 分）➔ 步 5 分' },
+                  { lines: ['銀座線', '丸之內線'], text: '完餐：銀座站 ➔ 赤坂見附站（約 6 分）' }
+                ]
+              }]
+            }
+          ]
+        },
+        {
+          day: 4, date: '12/15', wd: '二',
+          depart: '⚠️ 10:10 提早出門',
+          summary: '午：淺草今半（10:45 排隊）、京橋 mont-bell、東京站、丸大樓燈光秀',
+          dinner: '✅ 20:30 銀座生日驚喜',
+          title: '🎂 生日｜淺草今半 ➔ 京橋 mont-bell ➔ 東京站 ➔ 丸大樓 ➔ 銀座驚喜',
+          stops: [
+            {
+              time: '10:10 ➔ 10:45 排隊',
+              title: '午餐：淺草今半 國際通本店（11:30 開門）',
+              pills: ['early', 'birthday'],
+              map: '浅草今半 国際通り本店',
+              transits: [{
+                title: '赤坂酒店 ➔ 田原町站',
+                steps: [{ lines: ['銀座線'], text: '赤坂見附站 ➔ 田原町站（直達約 24 分）➔ 步 5 分' }],
+                exit: '田原町站 3 號出口'
+              }]
+            },
+            {
+              time: '13:15',
+              title: '京橋 mont-bell ➔ 東京站（Dragon Ball Store、Echire）➔ 丸大樓',
+              pills: ['tax'],
+              map: 'mont-bell 東京京橋店',
+              extraMaps: [
+                { label: '東京站一番街', query: '東京駅一番街' },
+                { label: '丸大樓', query: '丸の内ビルディング' }
+              ],
+              note: '🧾 京橋 mont-bell 支援 PIE VAT 免稅。\n🚶 抵京橋後全程步行串連至東京站及丸大樓。',
+              transits: [{
+                title: '淺草 ➔ 京橋',
+                steps: [{ lines: ['銀座線'], text: '田原町站 ➔ 京橋站（約 13 分）' }]
+              }]
+            },
+            {
+              time: '17:00 後',
+              title: '丸大樓「HOGWARTS SNOW TREE」燈光秀 ＋ 丸之內仲通燈飾',
+              pills: [],
+              map: '丸の内仲通り'
+            },
+            {
+              time: '20:30',
+              title: '晚餐：銀座生日驚喜晚餐（已 Book 🎂）',
+              pills: ['booked', 'birthday'],
+              map: '銀座駅',
+              transits: [{
+                title: '完餐返酒店',
+                steps: [{ lines: ['銀座線', '丸之內線'], text: '銀座站 ➔ 赤坂見附站（約 6 分）' }]
+              }]
+            }
+          ]
+        },
+        {
+          day: 5, date: '12/16', wd: '三',
+          depart: '⏰ 11:00 出門（🆕 已更新）',
+          summary: '午：Bread, Espresso &、原宿、奧澀谷、Pokémon Center 澀谷、Tower Records 澀谷（嵐 DVD）',
+          dinner: '✅ 20:30 鮪魚相馬水產（銀座）',
+          title: '表參道 Bread, Espresso & ➔ 原宿 ➔ 奧澀谷 ➔ Tower Records ➔ 鮪魚相馬水產',
+          highlightNote: '🆕 因表參道 AMAM DACOTAN 逢星期三公休，午餐已改為表參道人氣烘焙店「Bread, Espresso &」，並於澀谷 PARCO 後順路加入 Tower Records 澀谷店買嵐（ARASHI）影碟！',
+          stops: [
+            {
+              time: '11:00 ➔ 11:20',
+              title: '午餐：Bread, Espresso &（表參道神宮前 3-4-9，08:00–19:00）',
+              pills: ['updated'],
+              map: 'Bread, Espresso & Omotesando',
+              note: '堂食座位較少，11:00 屬早午餐高峰，若門口人龍太長可買外賣；支援信用卡、IC 卡及 PayPay。',
+              transits: [{
+                title: '赤坂酒店 ➔ 表參道（總計約 17 分）',
+                steps: [
+                  { lines: ['步行'], text: '步行約 6 分至赤坂站（1 號月台）' },
+                  { lines: ['千代田線'], text: '赤坂站 ➔ 表參道站（往代代木上原方向，2 站約 4 分）➔ 步行約 7 分' }
+                ]
+              }]
+            },
+            {
+              time: '12:45 – 17:30',
+              title: '原宿（哈利波特店、FR2、HUMAN MADE）➔ 奧澀谷 ➔ Pokémon Center 澀谷店（PARCO 6F）',
+              pills: [],
+              map: '渋谷PARCO ポケモンセンターシブヤ',
+              extraMaps: [{ label: '原宿一帶', query: '原宿駅' }],
+              note: '全程向南散步串連，毋須搭車折返。'
+            },
+            {
+              time: '17:30 – 19:15',
+              title: '傍晚：Tower Records 澀谷店（神南 1-22-14，開至 22:00）買嵐 DVD／Blu-ray',
+              pills: ['updated', 'tax'],
+              map: 'Tower Records Shibuya',
+              note: '💿 J-POP 及推し活追星專區一般集中於 3F–4F（包括 2026/11 推出嘅最新演唱會影碟《We are ARASHI》及經典作）；留意日本版 DVD 多屬 Region 2，入手前可確認屋企播放機或改選相容度較高嘅 Blu-ray。\n🧾 免稅提醒：記得帶護照正本！單日滿未稅 ¥5,000 於收銀機先付含稅價，再帶收據及商品去 3 樓扶手電梯旁免稅櫃檯掃 QR Code 登記（該店一般扣未稅額 2.75% 手續費及轉帳費）。',
+              transits: [{
+                title: '澀谷 PARCO ➔ Tower Records 澀谷店',
+                steps: [{ lines: ['步行'], text: '由澀谷 PARCO 步行約 3 分鐘（約 190 米）即達' }]
+              }]
+            },
+            {
+              time: '19:30 – 20:05',
+              title: '澀谷 ➔ 銀座',
+              pills: [],
+              transits: [{
+                title: 'Tower Records ➔ 銀座（總計約 29 分）',
+                steps: [
+                  { lines: ['步行'], text: '步行約 8 分至澀谷站（1/2 號月台）' },
+                  { lines: ['銀座線'], text: '澀谷站 ➔ 新橋站（往淺草方向，7 站約 14 分）➔ 步行約 7 分' }
+                ]
+              }]
+            },
+            {
+              time: '20:30',
+              title: '晚餐：銀座壽司處 鮪魚相馬水產（銀座 7-2-14 3F）',
+              pills: ['booked'],
+              map: '銀座 鮨処 まぐろ相馬水産',
+              transits: [{
+                title: '完餐返酒店',
+                steps: [{ lines: ['銀座線'], text: '新橋站或銀座站 ➔ 赤坂見附站（直達約 5–6 分）' }]
+              }]
+            }
+          ]
+        },
+        {
+          day: 6, date: '12/17', wd: '四',
+          depart: '⚠️ 10:10 提早出門（🆕 做法 A）',
+          summary: '做法 A：10:35 On 銀座先掃碼攞籌 ➔ 午：牛庵（10:50 排頭輪）➔ 返 On 試鞋＆銀座行街 ➔ 烏森神社',
+          dinner: '19:00 鳥竹串燒（澀谷）',
+          title: '【做法 A】On 銀座先掃碼攞籌 ➔ 牛庵 ➔ 銀座行街 ➔ 烏森神社 ➔ 鳥竹串燒',
+          highlightNote: '🆕 已剔除已去嘅虎へび珈琲及唔去嘅東京巨蛋城小丸子；全日搭地鐵只需一條銀座線零轉車！採用「做法 A」先去 On 銀座掃碼攞籌，等叫號期間排牛庵頭輪最省時。',
+          stops: [
+            {
+              time: '10:10 ➔ 10:35',
+              title: 'On 東京銀座旗艦店先掃碼攞籌（銀座 4-3-1 並木館銀座 B1–2F，11:00–20:00）',
+              pills: ['early', 'updated'],
+              map: 'On Flagship Store Tokyo Ginza',
+              note: '🎫 攻略：一般約 10:00 起門口由職員派發 QR Code，掃碼填 Email 及人數拎電子整理券（平日一般輪候 60–100 分鐘以上）；掃完順口問職員預計入場時間及過號安排。',
+              transits: [{
+                title: '赤坂酒店 ➔ On 東京銀座旗艦店',
+                steps: [
+                  { lines: ['步行'], text: '步行約 6–7 分至赤坂見附站（3 號月台）' },
+                  { lines: ['銀座線'], text: '赤坂見附站 ➔ 銀座站（往淺草方向，4 站約 8 分）➔ 步行往並木館銀座' }
+                ]
+              }]
+            },
+            {
+              time: '10:50 – 12:40',
+              title: '10:50 排隊 ➔ 11:30 午餐：牛庵 銀座店（銀座 6-13-6，午市 11:30–14:15）',
+              pills: [],
+              map: '牛庵 銀座店',
+              note: '不設午市預約，趕排 11:30 頭輪較穩陣食到數量限定神戶牛款式。',
+              transits: [{
+                title: 'On 旗艦店 ➔ 牛庵 銀座店',
+                steps: [{ lines: ['步行'], text: '沿並木通り轉みゆき通り步行約 9 分鐘（600 米）即達' }]
+              }]
+            },
+            {
+              time: '12:45 – 15:30',
+              title: '返 On 銀座試鞋買波鞋 ＋ 銀座輕鬆行街／歎 Cafe',
+              pills: [],
+              map: 'On Flagship Store Tokyo Ginza',
+              extraMaps: [
+                { label: '阪急メンズ東京 5F', query: '阪急メンズ東京' },
+                { label: '有樂町丸井 2F', query: '有楽町マルイ' }
+              ],
+              note: '收到 Email 通知（約入場前 10 分鐘）折返報到；近期實測指 On 銀座旗艦店未必設免稅，結帳前可向職員確認。\n👟 若心水款斷碼或想睇可退稅商場，可順路補睇附近授權店：阪急メンズ東京 5F（Sneaker World）、有樂町丸井 2F（eS ショップ）。'
+            },
+            {
+              time: '15:45 – 16:20',
+              title: '景點：新橋 烏森神社（新橋 2-15-5）',
+              pills: [],
+              map: '烏森神社 新橋',
+              note: '⚠️ 基本授與所開放至 16:00（12 月限定年越大祓／午年結び御朱印標示至 16:30，初穗料 ¥500），想求御守或御朱印建議最遲 15:45 前到達。',
+              transits: [{
+                title: 'On 旗艦店 ➔ 烏森神社',
+                steps: [{ lines: ['步行'], text: '沿並木通り步行約 15 分鐘（1.1 公里）' }]
+              }]
+            },
+            {
+              time: '16:20 – 18:30',
+              title: '彈性空檔（放戰利品／小休）',
+              pills: [],
+              note: '若喺銀座買咗波鞋或重物，可由新橋站搭銀座線 3 站返赤坂見附（約 5 分）放低戰利品休息，約 18:30 再出發去澀谷；亦可留喺銀座或提早過澀谷逛。',
+              transits: [{
+                title: '順路返酒店放戰利品（可選）',
+                steps: [{ lines: ['銀座線'], text: '新橋站 ➔ 赤坂見附站（3 站，約 5 分）' }]
+              }]
+            },
+            {
+              time: '19:00',
+              title: '晚餐：串燒名店 鳥竹 總本店（澀谷道玄坂 1-6-1，開至 23:00）',
+              pills: [],
+              map: '鳥竹 総本店 渋谷',
+              note: '⚠️ 星期四晚 19:00 為收工高峰，若無訂位建議約 18:30 到場候位較易快入座。',
+              transits: [
+                {
+                  title: '由酒店出發（約 21 分）',
+                  steps: [{ lines: ['銀座線'], text: '赤坂見附站（1 號月台）➔ 澀谷站（往澀谷方向，4 站約 8 分）➔ 步 7 分' }]
+                },
+                {
+                  title: '由烏森神社直去（約 25 分）',
+                  steps: [{ lines: ['銀座線'], text: '新橋站（1 號月台）➔ 澀谷站（往澀谷方向，7 站約 14 分）➔ 步 7 分' }]
+                },
+                {
+                  title: '完餐回程',
+                  steps: [{ lines: ['銀座線'], text: '澀谷站 ➔ 赤坂見附站（直達約 8–9 分）' }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          day: 7, date: '12/18', wd: '五',
+          depart: '10:00 / 10:30',
+          summary: '鎌倉＋江之島一日遊（雙版本切換：標準含大佛／輕鬆晏起版）',
+          dinner: '讃岐うどん 谷や（保底：赤坂金樹）',
+          title: '鎌倉 ＋ 江之島一日遊（雙版本互動切換）➔ 讃岐うどん 谷や',
+          hasVariants: true,
+          sharedOutbound: {
+            title: '去程共同交通（全程拍 Suica）',
+            steps: [
+              { lines: ['銀座線'], text: '赤坂見附站 ➔ 新橋站（約 5 分）' },
+              { transfer: '新橋站轉乘 JR 橫須賀線' },
+              { lines: ['JR 橫須賀線'], text: '新橋站 ➔ 鎌倉站（直達約 53 分）' }
+            ],
+            exit: '鎌倉站東口（出站直入小町通）'
+          },
+          variants: {
+            A: [
+              {
+                time: '10:00 ➔ 11:15',
+                title: '10:00 出門 ➔ 抵鎌倉站 ➔ 小町通掃街（11:15–12:15）',
+                pills: ['early'],
+                map: '鎌倉小町通り',
+                extraMaps: [{ label: '鶴岡八幡宮', query: '鶴岡八幡宮' }],
+                note: '大佛燒、咖哩包、團子、炸肉餅，視速度彈性快逛鶴岡八幡宮。'
+              },
+              {
+                time: '12:20 – 13:10',
+                title: '高德院 鎌倉大佛（跳過長谷寺）',
+                pills: [],
+                map: '高徳院 鎌倉大仏',
+                transits: [{
+                  title: '鎌倉站 ➔ 長谷站',
+                  steps: [{ lines: ['江之電'], text: '鎌倉站 ➔ 長谷站（約 5 分）➔ 步 7 分' }]
+                }]
+              },
+              {
+                time: '13:15 – 14:25',
+                title: '午餐：腰越「しらすや」',
+                pills: ['cash'],
+                map: 'しらすや 腰越漁港前店',
+                note: '⚠️ 只收現金！',
+                transits: [{
+                  title: '長谷站 ➔ 腰越站',
+                  steps: [{ lines: ['江之電'], text: '長谷站 ➔ 腰越站（約 14 分）➔ 步 3 分' }]
+                }]
+              },
+              {
+                time: '14:25 – 15:05',
+                title: '鎌倉高校前打卡',
+                pills: [],
+                map: '鎌倉高校前駅 踏切',
+                note: '沿海岸步 10–12 分影經典平交道。'
+              },
+              {
+                time: '15:10 – 17:45',
+                title: '江之島日落（約 16:30）＋《湘南之寶石》燈飾（17:00 點燈）',
+                pills: ['deadline'],
+                map: '江の島シーキャンドル',
+                note: '買電扶梯套票上島睇日落及點燈；17:45 開始落山。',
+                transits: [{
+                  title: '鎌倉高校前 ➔ 江之島',
+                  steps: [{ lines: ['江之電'], text: '鎌倉高校前站 ➔ 江之島站（約 5 分）' }]
+                }]
+              }
+            ],
+            B: [
+              {
+                time: '10:30 ➔ 11:45',
+                title: '10:30 輕鬆出門 ➔ 抵鎌倉站 ➔ 小町通輕鬆掃街（11:45–12:45）',
+                pills: [],
+                map: '鎌倉小町通り',
+                note: '跳過鶴岡八幡宮與鎌倉大佛，於鎌倉站直搭江之電去腰越站。'
+              },
+              {
+                time: '12:50 – 14:20',
+                title: '午餐：腰越「しらすや」',
+                pills: ['cash'],
+                map: 'しらすや 腰越漁港前店',
+                note: '⚠️ 只收現金！',
+                transits: [{
+                  title: '鎌倉站 ➔ 腰越站（直搭）',
+                  steps: [{ lines: ['江之電'], text: '鎌倉站 ➔ 腰越站（約 19 分）➔ 步 3 分' }]
+                }]
+              },
+              {
+                time: '14:20 – 15:00',
+                title: '鎌倉高校前打卡',
+                pills: [],
+                map: '鎌倉高校前駅 踏切',
+                note: '沿海岸步 10–12 分影經典平交道。'
+              },
+              {
+                time: '15:05 – 17:45',
+                title: '江之島日落（約 16:30）＋《湘南之寶石》燈飾（17:00 點燈）',
+                pills: ['deadline'],
+                map: '江の島シーキャンドル',
+                note: '買電扶梯套票上島睇日落及點燈；17:45 開始落山。',
+                transits: [{
+                  title: '鎌倉高校前 ➔ 江之島',
+                  steps: [{ lines: ['江之電'], text: '鎌倉高校前站 ➔ 江之島站（約 5 分）' }]
+                }]
+              }
+            ]
+          },
+          sharedEvening: [
+            {
+              time: '17:45 落山 ➔ 18:15–19:40',
+              title: '江之島返人形町（設 18:30 上車死線）',
+              pills: ['deadline'],
+              map: '湘南江の島駅',
+              transits: [{
+                title: '湘南江之島站 ➔ 人形町站',
+                steps: [
+                  { lines: ['湘南單軌'], text: '湘南江之島站 ➔ 大船站（約 14 分）' },
+                  { transfer: '大船站轉乘 JR 東海道線或橫須賀線' },
+                  { lines: ['JR 東海道線', 'JR 橫須賀線'], text: '大船站 ➔ 新橋站（約 38–40 分）' },
+                  { transfer: '新橋站轉乘都營淺草線' },
+                  { lines: ['都營淺草線'], text: '新橋站 ➔ 人形町站（約 7 分）' }
+                ],
+                exit: '人形町站 A2 出口（步 5 分）'
+              }]
+            },
+            {
+              time: '19:45 – 20:45',
+              title: '晚餐：讃岐うどん 谷や（開至 21:30，L.O. 21:15）',
+              pills: ['cash'],
+              map: '讃岐うどん 谷や 人形町',
+              note: '⚠️ 只收現金或日本本地電子支付；並盛 1 球／中盛 1.5 球／大盛 2 球同價。',
+              transits: [{
+                title: '完餐返酒店',
+                steps: [
+                  { lines: ['步行'], text: '步 1–2 分至水天宮前站 7 號出口' },
+                  { lines: ['半藏門線'], text: '水天宮前站 ➔ 永田町站（約 11 分）➔ 站內行返赤坂見附' }
+                ]
+              }]
+            },
+            {
+              time: '零壓力保底',
+              title: '保底晚餐：赤坂 金樹燒烤（營業至 03:30）',
+              pills: ['backup'],
+              map: '焼肉 金樹 赤坂',
+              note: '若過 19:00 先落山，直接返酒店旁食赤坂金樹燒烤！'
+            }
+          ]
+        },
+        {
+          day: 8, date: '12/19', wd: '六',
+          depart: '⏰ 10:00 出門',
+          summary: '午：新橫濱拉麵館＋1F 印相杯麵、中華街、山下公園日落、17:00 ✅ 紅磚市集、Optional 機動遊戲、夜景纜車',
+          dinner: '紅磚聖誕市集（保底：bills）',
+          title: '橫濱由南向北直線遊（17:00 聖誕市集 ＋ 壓軸夜景纜車）',
+          stops: [
+            {
+              time: '10:00 – 13:00',
+              title: '午餐：新橫濱拉麵博物館 ＋ 1F「ラー博スゴメンラボ」DIY 凄麺印相杯麵',
+              pills: ['early'],
+              map: '新横浜ラーメン博物館',
+              note: '現場買門票 ¥450 免預購；食 Mini 碗後整杯麵 ¥600／杯免預約，可印手機情侶合照。',
+              transits: [{
+                title: '赤坂 ➔ 新橫濱站',
+                steps: [
+                  { lines: ['銀座線'], text: '赤坂見附站 ➔ 澀谷站（約 9 分）' },
+                  { transfer: '澀谷站轉乘東急東橫・新橫濱線' },
+                  { lines: ['東急東橫・新橫濱線'], text: '澀谷站 ➔ 新橫濱站（直達約 30–35 分）➔ 步 5 分' }
+                ]
+              }]
+            },
+            {
+              time: '13:00 – 15:45',
+              title: '橫濱中華街（散步消化、牌樓影相、買手信及輕食 Share）',
+              pills: [],
+              map: '横浜中華街',
+              transits: [{
+                title: '新橫濱 ➔ 橫濱中華街',
+                steps: [{ lines: ['JR 橫濱線'], text: '新橫濱站 ➔ 石川町站（直通根岸線約 20 分，部分班次或需於東神奈川同月台轉車）' }],
+                exit: '石川町站中華街口（步 5 分）'
+              }]
+            },
+            {
+              time: '15:50 – 16:45',
+              title: '山下公園（日落 ➔ 港灣初夜）',
+              pills: [],
+              map: '山下公園 横浜',
+              note: '朝陽門步 5–8 分；睇約 16:30 日落轉點燈後沿海濱向北步 12–15 分到紅磚倉庫。'
+            },
+            {
+              time: '17:00 – 19:30',
+              title: '橫濱紅磚倉庫聖誕市集 ＋ 晚餐（保底：2 號館 1F bills）',
+              pills: ['booked', 'backup'],
+              map: '横浜赤レンガ倉庫',
+              extraMaps: [{ label: 'bills 紅磚倉庫', query: 'bills 横浜赤レンガ倉庫' }],
+              note: '憑已買優先入場券直入（市集開至 22:00、L.O. 21:30；2 號館一般商店至 20:00）。唔夠飽或太凍可轉入 2 號館 1F bills（週六開至 23:00，晚市 Walk-in 通常需候位）。'
+            },
+            {
+              time: '19:30 – 20:30',
+              title: '橫濱 COSMOWORLD（夜景摩天輪／機動遊戲）',
+              pills: ['optional', 'cash'],
+              map: 'よこはまコスモワールド',
+              note: '向北步 8–10 分，免費入場逐項買飛（⚠️ 現場購票機一般以現金為主），營業至 21:00，熱門設施或提早截龍，現場睇腳力決定。'
+            },
+            {
+              time: '19:45 或 20:30 後',
+              title: '壓軸夜景纜車 YOKOHAMA AIR CABIN ➔ 返赤坂酒店',
+              pills: ['backup'],
+              map: 'YOKOHAMA AIR CABIN 運河パーク駅',
+              transits: [
+                {
+                  title: '壓軸夜景纜車返程（全程約 50–55 分）',
+                  steps: [
+                    { lines: ['YOKOHAMA AIR CABIN'], text: '運河公園站 ➔ 櫻木町站（週末至 22:00，約 5 分）' },
+                    { lines: ['JR 京濱東北・根岸線', 'JR 東海道線'], text: '櫻木町站 ➔ 新橋站（橫濱站轉東海道線或一程直達）' },
+                    { lines: ['銀座線'], text: '新橋站 ➔ 赤坂見附站' }
+                  ]
+                },
+                {
+                  title: '🛡️ 退路（唔搭纜車）',
+                  steps: [
+                    { lines: ['港未來線', '東急東橫・新橫濱線'], text: '馬車道站／港未來站 ➔ 直通至澀谷站' },
+                    { lines: ['銀座線'], text: '澀谷站 ➔ 赤坂見附站' }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          day: 9, date: '12/20', wd: '日',
+          depart: '⏰ 11:00 Check-out',
+          summary: 'Check-out、午：池袋無敵家、Pokémon Center Mega Tokyo ➔ 約 18:00 抵成田 T2（A 區海關機退稅）',
+          dinner: '15:30 京都勝牛（池袋上機前快食）',
+          title: '池袋無敵家 ➔ Pokémon Center ➔ 京都勝牛 ➔ 成田 T2 退稅返港',
+          stops: [
+            {
+              time: '11:00 – 13:15',
+              title: 'Check-out ➔ 池袋寄存行李 ➔ 午餐：池袋 無敵家拉麵',
+              pills: [],
+              map: '麺創房 無敵家 池袋',
+              note: '搵站內或東口大型 Locker 寄存行李；無敵家由東口步 5 分，週日午市預鬆排隊時間。',
+              transits: [{
+                title: '赤坂 ➔ 池袋站',
+                steps: [{ lines: ['丸之內線'], text: '赤坂見附站 ➔ 池袋站（直達約 20 分）' }]
+              }]
+            },
+            {
+              time: '13:15 – 15:30',
+              title: 'Pokémon Center Mega Tokyo（Sunshine City）＋ 池袋最後補貨',
+              pills: [],
+              map: 'ポケモンセンターメガトウキョー',
+              note: '由無敵家步 8–10 分即達 Sunshine City。'
+            },
+            {
+              time: '15:30 – 16:30',
+              title: '🍽️ 上機前快食：京都勝牛',
+              pills: [],
+              map: '牛カツ京都勝牛 池袋',
+              extraMaps: [{ label: 'Sunshine City 分店', query: '牛カツ京都勝牛 サンシャインシティ' }],
+              note: '二選一：Sunshine City 分店或池袋東口分店；建議最遲 16:30 埋單（若免稅貨多可提早 20–30 分鐘食，爭取約 17:30 抵機場）；16:30–16:55 池袋站取行李及買車飛。'
+            },
+            {
+              time: '16:55 – 18:00',
+              title: '池袋 ➔ 成田機場 T2',
+              pills: ['backup'],
+              map: '成田国際空港 第2ターミナル',
+              transits: [
+                {
+                  title: '推薦最快（共約 60–65 分）',
+                  steps: [
+                    { lines: ['JR 山手線'], text: '池袋站 ➔ 日暮里站（約 12 分）' },
+                    { transfer: '日暮里站轉乘京成 Skyliner' },
+                    { lines: ['京成 Skyliner'], text: '日暮里站 ➔ 成田 T2（直達約 36 分）' }
+                  ]
+                },
+                {
+                  title: '🛡️ 零轉車備案（約 85–90 分）',
+                  steps: [{ lines: ['JR N\'EX'], text: '池袋站 ➔ 成田 T2（需提早於約 16:20–16:30 上車）' }]
+                }
+              ]
+            },
+            {
+              time: '18:00 – 20:05',
+              title: '🚨 成田 T2 新制退稅 ➔ 寄艙 ➔ 20:05 UO651 起飛（00:30+1 抵港）',
+              pills: ['tax'],
+              map: '成田国際空港 第2ターミナル',
+              note: '🚨 寄艙前必去離境大廳「A 區」海關退稅確認機掃護照著綠燈（勿行錯去 G 區現金機）！\n🧳 免稅品集中擺行李面層以防抽中紅燈驗貨；Day 8 凄麺杯麵建議手提上機。'
+            }
+          ]
+        }
+      ];
+
+      // =========================================================================
+      // 3. 退稅平台、YouTube 影片、預約與待辦清單 (v7)
+      // =========================================================================
+      var TAX_PLATFORMS = [
+        {
+          name: '1. J-TaxRefund',
+          type: '網頁版無 App｜須填 CVV',
+          url: 'https://j-taxrefund.com/',
+          stores: '唐吉訶德、BicCamera、松本清、GU 等',
+          steps: [
+            '店內出示護照以含稅價付款，保留收據上嘅 QR Code。',
+            '掃描 QR Code 登入網頁驗證護照及綁定收款卡（通常須填 3 位數 CVV，建議用 Tap & Go 零結餘 Mastercard）。',
+            '其後同平台消費多會自動匯入，建議每晚登入核對有冇漏單。',
+            '離境日於成田 T2 寄艙前到 A 區海關機掃護照著綠燈，即自動進入退款流程。'
+          ]
+        },
+        {
+          name: '2. Global Blue',
+          type: '網頁 ＋ Shop Tax Free App｜一般免填 CVV',
+          url: 'https://www.globalblue.com/',
+          stores: '高島屋、大丸、伊勢丹、Yodobashi 等百貨',
+          steps: [
+            '出發前安裝 Shop Tax Free App 註冊並綁定信用卡（一般毋須填 CVV）。',
+            '店內付含稅價並保留收據，紀錄會關聯至 App。',
+            '成田 T2 寄艙前到 A 區海關機著綠燈；因實測偶有綠燈後仍顯示 Pending，務必保留實體收據追蹤。'
+          ]
+        },
+        {
+          name: '3. JPrefund',
+          type: '網頁版無 App｜須填 CVV',
+          url: 'https://jprefund.com/',
+          stores: 'LOFT、阿卡將本舖等',
+          steps: [
+            '開戶驗證護照及綁定信用卡（須填 CVV）。',
+            '每次消費後需手動掃描收據 QR Code 匯入紀錄。',
+            '成田 T2 寄艙前到 A 區海關機著綠燈後自動退回信用卡，未綁卡者可再往 G 區領現金。'
+          ]
+        },
+        {
+          name: '4. PIE VAT',
+          type: '網頁 ＋ PIE VAT App｜不支援機場現金退款',
+          url: 'https://pievat.com/',
+          stores: '京橋 mont-bell、部分商場、AEON 等',
+          steps: [
+            '出發前預先安裝 PIE VAT App 建立戶口。',
+            '購物當日經 App 完成退稅申請並選擇信用卡等電子收款方式（不支援機場領取現金）。',
+            '成田 T2 寄艙前到 A 區海關機著綠燈後，於 App 追蹤退款進度。'
+          ]
+        }
+      ];
+
+      var YOUTUBE_VIDEOS = [
+        {
+          title: '遊走英國（必睇）',
+          desc: '成田 T2 實拍＋零結餘 Debit Card＋手續費實錄',
+          url: 'http://www.youtube.com/watch?v=6cj2rWtFJUo'
+        },
+        {
+          title: 'Denman826（必睇）',
+          desc: '東京多店＋成田 T2 A 區實測',
+          url: 'http://www.youtube.com/watch?v=ogIM4rOwrRc'
+        },
+        {
+          title: '樂郵日本 JoyJPHub',
+          desc: '5 大平台手續費與收款完整比較',
+          url: 'http://www.youtube.com/watch?v=qZxMEGMEMhk'
+        },
+        {
+          title: 'kylieshare',
+          desc: '7 分鐘流程速覽＋成田 T1 實測',
+          url: 'http://www.youtube.com/watch?v=E_2ShtZAgCE'
+        }
+      ];
+
+      var CONFIRMED_BOOKINGS = [
+        { day: 'Day 2｜12/13(日)', time: '20:30', name: '牛舌之檸檬 新宿本店', query: '新宿焼肉 牛たんの檸檬' },
+        { day: 'Day 3｜12/14(一)', time: '16:30', name: '哈利波特影城 Night Tour（15:30 入館）', query: 'ワーナー ブラザース スタジオツアー東京' },
+        { day: 'Day 3｜12/14(一)', time: '20:30', name: 'Ginza Chikamitsu 6-chome', query: '銀座ちかみつ 六丁目' },
+        { day: 'Day 4｜12/15(二)', time: '20:30', name: '銀座生日驚喜晚餐 🎂', query: '銀座駅' },
+        { day: 'Day 5｜12/16(三)', time: '20:30', name: '銀座壽司處 鮪魚相馬水產', query: '銀座 鮨処 まぐろ相馬水産' },
+        { day: 'Day 8｜12/19(六)', time: '17:00', name: '橫濱紅磚聖誕市集（優先入場券）', query: '横浜赤レンガ倉庫' }
+      ];
+
+      var CASH_REMINDERS = [
+        { day: 'Day 7｜12/18(五)', name: '腰越「しらすや」', note: '只收現金' },
+        { day: 'Day 7｜12/18(五)', name: '人形町「讃岐うどん 谷や」', note: '只收現金或日本本地電子支付' },
+        { day: 'Day 8｜12/19(六)', name: '橫濱 COSMOWORLD 現場購票機', note: '現場購票機一般以現金為主' }
+      ];
+
+      var STORAGE_KEY = 'tokyo_2026_checklist_v7';
+      var DEFAULT_CHECKLIST = [
+        { id: 'c1', text: '每日隨身帶護照正本（辦理新制退稅）', done: false },
+        { id: 'c2', text: '實體免稅收據用膠 Folder 儲齊＋每晚登入平台對帳', done: false },
+        { id: 'c3', text: 'Day 5（12/16）Tower Records 澀谷買嵐碟：核對 DVD Region 2／Blu-ray 並帶護照上 3F 辦免稅', done: false },
+        { id: 'c4', text: 'Day 6（12/17）10:10 提早出門：先去 On 銀座掃 QR Code 攞籌，再去排牛庵頭輪', done: false },
+        { id: 'c5', text: 'Day 6（12/17）烏森神社：最遲 15:45 前到達（基本授與所至 16:00／限定御朱印至 16:30）', done: false },
+        { id: 'c6', text: 'Day 7（12/18）備足日圓現金（腰越しらすや＋人形町谷や）', done: false },
+        { id: 'c7', text: 'Day 8（12/19）手機預先揀定情侶合照（印上凄麺杯蓋）＋帶齊紅磚市集優先入場券 QR Code', done: false },
+        { id: 'c8', text: 'Day 9（12/20）執喼時將免稅貨集中放面層（防紅燈驗貨），凄麺杯麵手提上機', done: false },
+        { id: 'c9', text: 'Day 9（12/20）成田 T2 寄艙前先去 A 區海關機掃護照著綠燈（勿行錯 G 區）', done: false },
+        { id: 'c10', text: '出發前核對 UO651 網上預辦登機及行李限額', done: false }
+      ];
+
+      // =========================================================================
+      // 4. 狀態管理與安全儲存 / 剪貼簿工具
+      // =========================================================================
+      var state = {
+        activeTab: 'overview',
+        day7Variant: 'A',
+        checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST))
+      };
+
+      function loadChecklist() {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (Array.isArray(parsed) && parsed.length > 0) {
+                state.checklist = parsed;
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveChecklist() {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.checklist));
+          }
+        } catch (e) {}
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var wrap = document.getElementById('toastWrap');
+        var pill = document.getElementById('toastPill');
+        if (!wrap || !pill) return;
+        pill.textContent = msg;
+        wrap.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          wrap.classList.remove('show');
+        }, 2400);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast(successMsg || '✅ 已複製到剪貼簿');
+            return;
+          }
+        } catch (e) {}
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast(successMsg || '✅ 已複製到剪貼簿');
+            }).catch(function () {
+              showToast('⚠️ 請手動長按複製');
+            });
+            return;
+          }
+        } catch (e) {}
+        showToast('⚠️ 請手動長按複製');
+      }
+
+      // =========================================================================
+      // 5. 渲染各分頁內容
+      // =========================================================================
+      function renderStopCard(s) {
+        var pillsHtml = (s.pills || []).map(statusPill).join(' ');
+        var transitsHtml = (s.transits || []).map(function (t) {
+          var stepsHtml = t.steps.map(function (st) {
+            if (st.transfer) {
+              return '<div class="transit-transfer">↳ ' + esc(st.transfer) + '</div>';
+            }
+            var badges = (st.lines || []).map(railBadge).join(' ');
+            return '<div class="transit-step">' + badges + '<span>' + esc(st.text) + '</span></div>';
+          }).join('');
+          var exitHtml = t.exit ? '<div class="transit-exit">🚪 建議出口：' + esc(t.exit) + '</div>' : '';
+          return '<div class="transit-box"><div class="transit-title">🚇 ' + esc(t.title) + '</div>' + stepsHtml + exitHtml + '</div>';
+        }).join('');
+
+        var mapsHtml = '';
+        if (s.map) {
+          mapsHtml += '<a class="btn-map" href="' + gmap(s.map) + '" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>';
+        }
+        if (s.extraMaps) {
+          s.extraMaps.forEach(function (em) {
+            mapsHtml += '<a class="btn-map" href="' + gmap(em.query) + '" target="_blank" rel="noopener noreferrer">📍 ' + esc(em.label) + '</a>';
+          });
+        }
+
+        return (
+          '<article class="timeline-card">' +
+            '<div class="stop-header">' +
+              '<span class="stop-time">' + esc(s.time) + '</span>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;">' + pillsHtml + '</div>' +
+            '</div>' +
+            '<h3 class="stop-title">' + esc(s.title) + '</h3>' +
+            transitsHtml +
+            (s.note ? '<p class="stop-note">' + esc(s.note) + '</p>' : '') +
+            (mapsHtml ? '<div class="map-row">' + mapsHtml + '</div>' : '') +
+          '</article>'
+        );
+      }
+
+      function renderOverview() {
+        var rowsHtml = DAYS.map(function (d) {
+          var bday = d.day === 4 ? ' 🎂' : '';
+          var newTag = (d.day === 5 || d.day === 6) ? ' <span class="badge b-blue" style="font-size:10px;padding:1px 6px;">最新</span>' : '';
+          return (
+            '<tr class="click-row" data-jump="D' + d.day + '">' +
+              '<td style="white-space:nowrap;"><strong class="text-gold">Day ' + d.day + bday + '</strong>' + newTag + '<br><span class="text-muted">' + d.date + '(' + d.wd + ')</span></td>' +
+              '<td style="white-space:nowrap;font-weight:700;">' + esc(d.depart.replace('（🆕 已更新）', '').replace('（🆕 做法 A）', '')) + '</td>' +
+              '<td>' + esc(d.summary) + '</td>' +
+              '<td style="white-space:nowrap;">' + esc(d.dinner) + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        var legendHtml = OFFICIAL_LEGEND_KEYS.map(railBadge).join(' ');
+
+        return (
+          '<section class="card card-blue">' +
+            '<div class="section-head" style="margin-bottom:8px;">' +
+              '<h2 class="section-title text-blue">📍 今日 / 聽日最新更新（12/16–12/17）</h2>' +
+              '<button type="button" class="btn-gold" data-jump="tax">🧾 睇 2026 免稅新制攻略 →</button>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              '<div class="sub-box" style="cursor:pointer;" data-jump="D5">' +
+                '<div class="text-gold" style="font-size:12px;font-weight:800;">Day 5｜12/16(三) 11:00 出門 →</div>' +
+                '<div style="font-size:12px;margin-top:4px;">午：<strong>Bread, Espresso &amp;</strong>（代 AMAM）➔ 原宿／奧澀谷／PARCO ➔ <strong>Tower Records 澀谷（買嵐 DVD）</strong> ➔ 20:30 鮪魚相馬水產</div>' +
+              '</div>' +
+              '<div class="sub-box" style="cursor:pointer;" data-jump="D6">' +
+                '<div class="text-gold" style="font-size:12px;font-weight:800;">Day 6｜12/17(四) 10:10 出門（做法 A）→</div>' +
+                '<div style="font-size:12px;margin-top:4px;">10:35 <strong>On 銀座先掃碼攞籌</strong> ➔ 午：<strong>牛庵（10:50 排頭輪）</strong> ➔ 返 On 試鞋 ➔ 烏森神社 ➔ 19:00 鳥竹串燒</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="card card-gold">' +
+            '<div class="section-head">' +
+              '<h2 class="section-title">✈️ 航班與住宿樞紐</h2>' +
+            '</div>' +
+            '<div class="grid-2" style="margin-bottom:10px;">' +
+              '<div class="sub-box">' +
+                '<div class="text-green" style="font-size:12px;font-weight:800;">去程 12/12（六）UO870</div>' +
+                '<div style="font-size:14px;font-weight:800;margin-top:2px;">10:55 香港 ➔ 15:55 成田 T2</div>' +
+              '</div>' +
+              '<div class="sub-box">' +
+                '<div class="text-red" style="font-size:12px;font-weight:800;">回程 12/20（日）UO651</div>' +
+                '<div style="font-size:14px;font-weight:800;margin-top:2px;">20:05 成田 T2 ➔ 00:30+1 香港</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="sub-box" style="font-size:12px;line-height:1.8;">' +
+              '🏨 <strong>OMO3 東京赤坂 by 星野集團</strong>：步約 3 分至赤坂見附站 ' +
+              railBadge('銀座線') + ' ' + railBadge('丸之內線') +
+              '，步約 6 分至赤坂站 ' + railBadge('千代田線') +
+              '，或經站內通道往永田町站 ' + railBadge('半藏門線') + '。' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="card">' +
+            '<div class="section-head">' +
+              '<h2 class="section-title">📅 9 日行程總覽（點選日期直入詳情）</h2>' +
+              '<span class="text-muted" style="font-size:11px;">可橫向滑動</span>' +
+            '</div>' +
+            '<div class="table-wrap">' +
+              '<table class="overview-table">' +
+                '<thead><tr><th>日期</th><th>出門時間</th><th>當日重點與午餐</th><th>晚餐／早晚餐</th></tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</section>' +
+
+          '<details class="acc-card">' +
+            '<summary>' +
+              '<span class="section-title">🚇 官方鐵路及纜車色標圖例（共 22 條路線）</span>' +
+              '<span class="acc-chevron">▼</span>' +
+            '</summary>' +
+            '<div class="acc-body">' +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + legendHtml + '</div>' +
+            '</div>' +
+          '</details>'
+        );
+      }
+
+      function renderDayTab(dayNum) {
+        var d = null;
+        for (var i = 0; i < DAYS.length; i++) {
+          if (DAYS[i].day === dayNum) { d = DAYS[i]; break; }
+        }
+        if (!d) return '<div class="card">找不到該日行程</div>';
+
+        var noteHtml = d.highlightNote
+          ? '<div class="card card-blue" style="padding:12px 14px;font-size:12px;color:var(--text);">' + esc(d.highlightNote) + '</div>'
+          : '';
+
+        var bodyHtml = '';
+        if (d.hasVariants) {
+          var activeV = state.day7Variant;
+          var vStops = d.variants[activeV] || d.variants.A;
+          var outSteps = d.sharedOutbound.steps.map(function (st) {
+            if (st.transfer) return '<div class="transit-transfer">↳ ' + esc(st.transfer) + '</div>';
+            return '<div class="transit-step">' + (st.lines || []).map(railBadge).join(' ') + '<span>' + esc(st.text) + '</span></div>';
+          }).join('');
+
+          bodyHtml +=
+            '<div class="seg-toggle">' +
+              '<button type="button" class="seg-btn ' + (activeV === 'A' ? 'active' : '') + '" data-d7="A">🌟 版本 A：10:00 標準版（含大佛）</button>' +
+              '<button type="button" class="seg-btn ' + (activeV === 'B' ? 'active' : '') + '" data-d7="B">💤 版本 B：10:30 輕鬆晏起版（跳大佛）</button>' +
+            '</div>' +
+            '<div class="transit-box">' +
+              '<div class="transit-title">🚇 ' + esc(d.sharedOutbound.title) + '</div>' +
+              outSteps +
+              '<div class="transit-exit">🚪 建議出口：' + esc(d.sharedOutbound.exit) + '</div>' +
+            '</div>' +
+            vStops.map(renderStopCard).join('') +
+            '<div class="section-head" style="margin:6px 0 0 0;"><h3 class="section-title text-gold">🌙 共同晚間行程（兩個版本一致）</h3></div>' +
+            d.sharedEvening.map(renderStopCard).join('');
+        } else {
+          bodyHtml = d.stops.map(renderStopCard).join('');
+        }
+
+        return (
+          '<section class="day-banner">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">' +
+              '<span class="date-pill">Day ' + d.day + '｜' + d.date + '（' + d.wd + '）</span>' +
+              '<span class="badge b-gold">' + esc(d.depart) + '</span>' +
+            '</div>' +
+            '<h2 style="margin:0;font-size:17px;font-weight:800;">' + esc(d.title) + '</h2>' +
+          '</section>' +
+          noteHtml +
+          bodyHtml
+        );
+      }
+
+      function renderTaxTab() {
+        var platformsHtml = TAX_PLATFORMS.map(function (p, i) {
+          var stepsHtml = p.steps.map(function (st) { return '<li style="margin-bottom:6px;">' + esc(st) + '</li>'; }).join('');
+          return (
+            '<details class="acc-card" ' + (i === 0 ? 'open' : '') + '>' +
+              '<summary>' +
+                '<div>' +
+                  '<div style="font-size:14px;font-weight:800;color:var(--text);">' + esc(p.name) + '</div>' +
+                  '<div style="font-size:11px;color:var(--gold);font-weight:700;margin-top:2px;">' + esc(p.type) + '</div>' +
+                  '<div style="font-size:12px;color:var(--muted);margin-top:3px;">常見商戶：' + esc(p.stores) + '</div>' +
+                '</div>' +
+                '<span class="acc-chevron">▼</span>' +
+              '</summary>' +
+              '<div class="acc-body">' +
+                '<ol style="padding-left:18px;margin:0 0 12px 0;color:var(--text);">' + stepsHtml + '</ol>' +
+                '<a class="btn-gold" href="' + p.url + '" target="_blank" rel="noopener noreferrer">🌐 前往官方網站 ↗</a>' +
+              '</div>' +
+            '</details>'
+          );
+        }).join('');
+
+        var ytHtml = YOUTUBE_VIDEOS.map(function (v) {
+          return (
+            '<a class="sub-box" href="' + v.url + '" target="_blank" rel="noopener noreferrer" style="display:block;">' +
+              '<div class="text-gold" style="font-size:13px;font-weight:800;">🎬 ' + esc(v.title) + ' ↗</div>' +
+              '<div class="text-muted" style="font-size:12px;margin-top:3px;">' + esc(v.desc) + '</div>' +
+            '</a>'
+          );
+        }).join('');
+
+        return (
+          '<section class="card card-red">' +
+            '<h2 class="section-title text-red" style="margin-bottom:10px;">🚨 成田 T2 實測避坑：寄艙前先去 A 區海關機，勿行錯 G 區！</h2>' +
+            '<ol style="margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:8px;">' +
+              '<li><strong class="text-gold">必須喺寄艙及過安檢前完成！</strong>先去離境大廳 <strong>A 區「海關退稅確認自助機」</strong>掃護照（實測一般唔使點排隊，幾秒出綠燈／紅燈，比連海關專用 Wi-Fi 更快）。</li>' +
+              '<li><strong>G 區係現金退稅機：</strong>只有未綁卡且著綠燈先再去 G 區領現金；若平台已綁信用卡，著綠燈後會直接進入線上退款流程，<strong>不可再到 G 區改拎現金</strong>。</li>' +
+              '<li>若抽中<strong class="text-red">紅燈</strong>，須帶同護照及免稅實物往海關查驗櫃檯核對（執喼時建議將免稅品集中放面層）。</li>' +
+            '</ol>' +
+          '</section>' +
+
+          '<section class="card">' +
+            '<h2 class="section-title" style="margin-bottom:10px;">🧾 2026/11/1 免稅新制核心規則</h2>' +
+            '<ul style="margin:0;padding-left:18px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px;">' +
+              '<li><strong style="color:var(--text);">先付含稅價、離境經海關確認後退款：</strong>店內先付全額含稅價，離境確認後由平台退款。</li>' +
+              '<li><strong style="color:var(--text);">取消消耗品密封膠袋：</strong>執喼更方便，但喺日本境內依然<strong class="text-red">不可開封／食用</strong>。</li>' +
+              '<li><strong style="color:var(--text);">取消一般／消耗品分類及 50 萬日圓上限：</strong>同店同日合併滿未稅 <strong class="text-gold">¥5,000</strong> 即達標。</li>' +
+              '<li><strong style="color:var(--text);">90 日內本人帶離境：</strong>取消自行郵寄；入境用自動通關記得補蓋入境章。</li>' +
+            '</ul>' +
+          '</section>' +
+
+          '<section class="card card-gold">' +
+            '<h2 class="section-title text-gold" style="margin-bottom:10px;">🛡️ CVV 安全避坑 ＋ 手續費 3 級距 ＋ 香港收款實況</h2>' +
+            '<div class="sub-box" style="margin-bottom:10px;border-color:rgba(52,211,153,0.4);">' +
+              '<div class="text-green" style="font-size:13px;font-weight:800;">💳 防 CVV 外洩神技：Tap &amp; Go 零結餘 Mastercard</div>' +
+              '<p class="text-muted" style="font-size:12px;margin:4px 0 0 0;">J-TaxRefund、JPrefund、PIE VAT 綁卡通常須填 3 位數 CVV（Global Blue 毋須 CVV），實測可用香港 <strong>Tap &amp; Go 零結餘 Mastercard Debit Card</strong> 安全收退稅，或集中只用同一張信用卡方便對帳。</p>' +
+            '</div>' +
+            '<ul style="margin:0;padding-left:18px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px;">' +
+              '<li><strong style="color:var(--text);">手續費 3 級距：</strong>0% 級（部分 BicCamera／唐吉訶德經 J-TaxRefund）｜約 1% 級（如 Uniqlo 扣退稅額 10%）｜較高扣費（部分百貨／Global Blue 連匯差實測可蝕去退稅額約 20%–24%）。</li>' +
+              '<li><strong style="color:var(--text);">香港收款：</strong>信用卡 5 大平台通用；部分支援 <strong class="text-green">AlipayHK</strong>（入帳較快）；<strong class="text-red">八達通及 PayMe 暫未支援</strong>；機場現金機 Cash Japan（扣稅額 10%、50 円四捨五入）一般比 Self Tax Refund（1.1%、100 円尾數全扣）略抵。</li>' +
+              '<li><strong style="color:var(--text);">綠燈亦偶有卡單：</strong>實體收據用膠 Folder 儲齊，每晚登入退稅平台核對有冇漏單。</li>' +
+            '</ul>' +
+          '</section>' +
+
+          '<section style="display:flex;flex-direction:column;gap:10px;">' +
+            '<h2 class="section-title" style="padding:0 4px;">🏦 4 大退稅平台逐步教學（點擊展開）</h2>' +
+            platformsHtml +
+          '</section>' +
+
+          '<section class="card card-gold">' +
+            '<div class="section-head">' +
+              '<h2 class="section-title">🛂 Visit Japan Web 官方入口</h2>' +
+              '<a class="btn-gold" href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer">🌐 開啟 VJW ↗</a>' +
+            '</div>' +
+            '<p class="text-muted" style="font-size:12px;margin:0 0 10px 0;">實測 A 區自助機更穩定快捷；如需用 VJW 線上確認，可一鍵複製成田海關專用 Wi-Fi：</p>' +
+            '<div class="grid-2">' +
+              '<button type="button" class="copy-box" data-copy="Customs_WiFi_For_TaxRefund" data-msg="✅ 已複製 Wi-Fi SSID">' +
+                '<div><div class="text-muted" style="font-size:10px;">Wi-Fi SSID（點按複製）</div><div class="text-gold" style="font-size:12px;font-weight:800;">Customs_WiFi_For_TaxRefund</div></div>' +
+                '<span>📋</span>' +
+              '</button>' +
+              '<button type="button" class="copy-box" data-copy="jcustoms" data-msg="✅ 已複製 Wi-Fi 密碼">' +
+                '<div><div class="text-muted" style="font-size:10px;">Wi-Fi 密碼（點按複製）</div><div class="text-gold" style="font-size:12px;font-weight:800;">jcustoms</div></div>' +
+                '<span>📋</span>' +
+              '</button>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="card">' +
+            '<h2 class="section-title" style="margin-bottom:10px;">📺 4 條 YouTube 新制退稅實測影片</h2>' +
+            '<div class="grid-2">' + ytHtml + '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderBookingsTab() {
+        var bookingsHtml = CONFIRMED_BOOKINGS.map(function (b) {
+          return (
+            '<div class="sub-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+              '<div>' +
+                '<div class="text-green" style="font-size:11px;font-weight:800;">✅ ' + esc(b.day) + ' · ' + esc(b.time) + '</div>' +
+                '<div style="font-size:14px;font-weight:800;margin-top:2px;">' + esc(b.name) + '</div>' +
+              '</div>' +
+              '<a class="btn-map" href="' + gmap(b.query) + '" target="_blank" rel="noopener noreferrer">📍 地圖</a>' +
+            '</div>'
+          );
+        }).join('');
+
+        var cashHtml = CASH_REMINDERS.map(function (c) {
+          return (
+            '<div class="sub-box" style="border-color:rgba(245,185,66,0.38);">' +
+              '<div class="text-gold" style="font-size:11px;font-weight:800;">💴 ' + esc(c.day) + '</div>' +
+              '<div style="font-size:13px;font-weight:800;margin-top:2px;">' + esc(c.name) + '</div>' +
+              '<div class="text-muted" style="font-size:12px;margin-top:2px;">' + esc(c.note) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        var total = state.checklist.length;
+        var doneCount = state.checklist.filter(function (i) { return i.done; }).length;
+        var pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+        var listHtml = state.checklist.map(function (item) {
+          return (
+            '<div class="check-item">' +
+              '<label class="check-label">' +
+                '<input type="checkbox" data-check="' + esc(item.id) + '" ' + (item.done ? 'checked' : '') + ' />' +
+                '<span class="' + (item.done ? 'check-done' : '') + '">' + esc(item.text) + '</span>' +
+              '</label>' +
+              (item.custom ? '<button type="button" class="btn-ghost" data-del="' + esc(item.id) + '" style="color:var(--red);">✕</button>' : '') +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<section class="card card-green">' +
+            '<h2 class="section-title text-green" style="margin-bottom:10px;">✅ 6 項已確認預約／購票</h2>' +
+            '<div style="display:flex;flex-direction:column;gap:8px;">' + bookingsHtml + '</div>' +
+          '</section>' +
+
+          '<section class="card card-gold">' +
+            '<h2 class="section-title text-gold" style="margin-bottom:10px;">💴 3 個現金重點提醒</h2>' +
+            '<div style="display:flex;flex-direction:column;gap:8px;">' + cashHtml + '</div>' +
+          '</section>' +
+
+          '<section class="card">' +
+            '<div class="section-head" style="margin-bottom:4px;">' +
+              '<h2 class="section-title">📝 出發前互動檢查清單 (v7)</h2>' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<span class="text-gold" style="font-size:12px;font-weight:800;">' + doneCount + ' / ' + total + ' (' + pct + '%)</span>' +
+                '<button type="button" id="resetCheckBtn" class="btn-ghost">↺ 重設</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="progress-bar-bg"><div class="progress-bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '<div>' + listHtml + '</div>' +
+            '<form id="addCheckForm" class="add-form">' +
+              '<input id="newCheckInput" class="add-input" type="text" placeholder="新增自訂備忘項目..." />' +
+              '<button type="submit" class="btn-gold">＋ 新增</button>' +
+            '</form>' +
+          '</section>' +
+
+          '<section class="card card-gold">' +
+            '<button type="button" id="copyWaBtn" class="btn-gold" style="width:100%;padding:12px;font-size:13px;">📋 一鍵複製最新 9 日 WhatsApp 行程摘要</button>' +
+          '</section>'
+        );
+      }
+
+      // =========================================================================
+      // 6. 主渲染與事件處理
+      // =========================================================================
+      function updateNavUI(scrollIntoView) {
+        var nav = document.getElementById('mainNavBar');
+        if (!nav) return;
+        var buttons = nav.querySelectorAll('.nav-tab');
+        buttons.forEach(function (btn) {
+          var isActive = btn.getAttribute('data-tab') === state.activeTab;
+          btn.classList.toggle('active', isActive);
+          if (isActive && scrollIntoView) {
+            try {
+              btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            } catch (e) {}
+          }
+        });
+      }
+
+      function renderApp(scrollNav) {
+        try {
+          updateNavUI(scrollNav);
+          var main = document.getElementById('mainContent');
+          if (!main) return;
+          if (state.activeTab === 'overview') {
+            main.innerHTML = renderOverview();
+          } else if (state.activeTab === 'tax') {
+            main.innerHTML = renderTaxTab();
+          } else if (state.activeTab === 'bookings') {
+            main.innerHTML = renderBookingsTab();
+          } else if (state.activeTab.indexOf('D') === 0) {
+            var num = parseInt(state.activeTab.slice(1), 10);
+            main.innerHTML = renderDayTab(num);
+          }
+        } catch (err) {
+          var mainEl = document.getElementById('mainContent');
+          if (mainEl) {
+            mainEl.innerHTML = '<div class="card card-red">頁面載入時發生錯誤，請重新整理。</div>';
+          }
+        }
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        renderApp(true);
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function buildWhatsAppSummary() {
+        var lines = [
+          '🎄 東京 9日8夜冬日聖誕之旅 2026（12/12–12/20）',
+          '🏨 住宿：OMO3 東京赤坂 by 星野集團',
+          '✈️ 去程 UO870 (10:55-15:55)｜回程 UO651 (20:05-00:30+1)',
+          ''
+        ];
+        DAYS.forEach(function (d) {
+          lines.push('Day ' + d.day + ' (' + d.date + ' ' + d.wd + ') [' + d.depart + ']：' + d.summary + '｜' + d.dinner);
+        });
+        lines.push('');
+        lines.push('🚨 回程成田 T2 退稅：寄艙前先去 A 區海關機掃護照著綠燈（勿行錯 G 區）！');
+        return lines.join('\n');
+      }
+
+      function init() {
+        loadChecklist();
+
+        var nav = document.getElementById('mainNavBar');
+        if (nav) {
+          nav.addEventListener('click', function (e) {
+            var btn = e.target.closest('.nav-tab');
+            if (!btn) return;
+            var tab = btn.getAttribute('data-tab');
+            if (tab) switchTab(tab);
+          });
+        }
+
+        var main = document.getElementById('mainContent');
+        if (main) {
+          main.addEventListener('click', function (e) {
+            var jumpEl = e.target.closest('[data-jump]');
+            if (jumpEl) {
+              switchTab(jumpEl.getAttribute('data-jump'));
+              return;
+            }
+            var d7Btn = e.target.closest('[data-d7]');
+            if (d7Btn) {
+              var v = d7Btn.getAttribute('data-d7');
+              if (v && v !== state.day7Variant) {
+                state.day7Variant = v;
+                renderApp(false);
+                showToast(v === 'A' ? '🌟 已切換：10:00 標準版（含大佛）' : '💤 已切換：10:30 輕鬆晏起版（跳大佛）');
+              }
+              return;
+            }
+            var copyBtn = e.target.closest('[data-copy]');
+            if (copyBtn) {
+              copyToClipboard(copyBtn.getAttribute('data-copy'), copyBtn.getAttribute('data-msg'));
+              return;
+            }
+            if (e.target.closest('#copyWaBtn')) {
+              copyToClipboard(buildWhatsAppSummary(), '✅ 已複製最新 9 日 WhatsApp 行程摘要');
+              return;
+            }
+            if (e.target.closest('#resetCheckBtn')) {
+              state.checklist = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+              saveChecklist();
+              renderApp(false);
+              showToast('↺ 已重設預設檢查清單');
+              return;
+            }
+            var delBtn = e.target.closest('[data-del]');
+            if (delBtn) {
+              var id = delBtn.getAttribute('data-del');
+              state.checklist = state.checklist.filter(function (i) { return i.id !== id; });
+              saveChecklist();
+              renderApp(false);
+              showToast('🗑️ 已刪除項目');
+            }
+          });
+
+          main.addEventListener('change', function (e) {
+            var cb = e.target.closest('input[data-check]');
+            if (!cb) return;
+            var id = cb.getAttribute('data-check');
+            for (var i = 0; i < state.checklist.length; i++) {
+              if (state.checklist[i].id === id) {
+                state.checklist[i].done = !!cb.checked;
+                break;
+              }
+            }
+            saveChecklist();
+            renderApp(false);
+          });
+
+          main.addEventListener('submit', function (e) {
+            if (e.target && e.target.id === 'addCheckForm') {
+              e.preventDefault();
+              var input = document.getElementById('newCheckInput');
+              if (!input) return;
+              var val = input.value.trim();
+              if (!val) return;
+              state.checklist.push({ id: 'u-' + Date.now(), text: val, done: false, custom: true });
+              saveChecklist();
+              renderApp(false);
+              showToast('✅ 已新增備忘項目');
+            }
+          });
+        }
+
+        renderApp(false);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
